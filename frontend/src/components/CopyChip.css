@@ -1,0 +1,42 @@
+.copy-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  max-width: 100%;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--card);
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+.copy-chip:hover {
+  border-color: var(--ink-faint);
+  background: var(--paper);
+}
+
+.copy-chip.copied {
+  border-color: var(--ok-line);
+  background: var(--ok-bg);
+}
+
+.copy-chip-value {
+  font-size: var(--text-xs);
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+
+.copy-chip-state {
+  flex-shrink: 0;
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+
+.copy-chip.copied .copy-chip-state {
+  color: var(--ok-strong);
+  font-weight: 600;
+}

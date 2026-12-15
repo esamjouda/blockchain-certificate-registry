@@ -1,0 +1,130 @@
+.txd {
+  width: min(30rem, calc(100vw - 2rem));
+  padding: 0;
+  border: none;
+  border-radius: var(--r-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-3);
+  color: var(--ink-soft);
+}
+
+.txd::backdrop {
+  /* rgba fallback first: older engines do not pass custom properties into
+     ::backdrop. Same value as --backdrop in tokens.css. */
+  background: rgba(22, 30, 44, 0.45);
+  background: var(--backdrop);
+}
+
+.txd[open] {
+  animation: txd-in 0.16s ease-out;
+}
+
+@keyframes txd-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.txd-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--s-6) var(--s-5) var(--s-5);
+  gap: var(--s-2);
+}
+
+.txd-verdict {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: var(--r-pill);
+  margin-bottom: var(--s-1);
+}
+
+.txd-ok     { background: var(--ok-bg);      color: var(--ok-strong); }
+.txd-failed { background: var(--danger-bg);  color: var(--danger-strong); }
+.txd-wait   { background: var(--action-soft); color: var(--action); }
+
+.txd-spinner {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: var(--r-pill);
+  border: 3px solid var(--info-line);
+  border-top-color: var(--action);
+  animation: txd-spin 0.9s linear infinite;
+}
+
+@keyframes txd-spin {
+  to { transform: rotate(360deg); }
+}
+
+.txd-title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+}
+
+.txd-action {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.txd-note {
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+  max-width: 38ch;
+}
+
+.txd-error {
+  font-size: var(--text-sm);
+  color: var(--danger-text);
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-line);
+  border-radius: var(--r-md);
+  padding: var(--s-2) var(--s-3);
+  max-width: 100%;
+}
+
+.txd-strip {
+  width: 100%;
+  margin-top: var(--s-2);
+  padding: var(--s-2) var(--s-3) var(--s-3);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.txd-strip .tx-tracker {
+  margin-top: 0;
+  justify-content: center;
+}
+
+.txd-hash {
+  max-width: 100%;
+}
+
+.txd-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  margin-top: var(--s-3);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.txd-footnote {
+  font-size: var(--text-xs);
+  color: var(--ink-faint);
+}

@@ -1,0 +1,133 @@
+/* Verify — phone-first: the scanner requests the rear camera, so the core
+   employer flow is explicitly phone-shaped (G7a). */
+
+.verify-page {
+  max-width: 40rem;
+}
+
+.qr-scanner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.qr-reader {
+  border-radius: var(--r-md);
+  overflow: hidden;
+  max-width: 100%;
+}
+
+.verify-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  margin: var(--s-4) 0;
+  font-size: var(--text-xs);
+  color: var(--ink-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.verify-divider::before,
+.verify-divider::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--line);
+}
+
+.verify-submit {
+  width: 100%;
+  margin-top: var(--s-4);
+  padding: 0.7rem 1rem;
+  font-size: var(--text-md);
+}
+
+.verify-error {
+  margin-top: var(--s-4);
+}
+
+/* ── The verdict: the loudest element on the page ────────────────────────── */
+
+.verdict {
+  margin-top: var(--s-5);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--neutral-line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-2);
+  padding: var(--s-5);
+}
+
+.verdict-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+}
+
+.verdict-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  border-radius: var(--r-pill);
+  flex-shrink: 0;
+}
+
+.verdict-word {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+}
+
+.verdict-text {
+  margin-top: 0.15rem;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.verdict-details {
+  margin-top: var(--s-4);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--line);
+}
+
+.verdict-hint {
+  margin-top: var(--s-3);
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+}
+
+.verdict-valid     { border-left-color: var(--ok-line); }
+.verdict-revoked   { border-left-color: var(--danger-line); }
+.verdict-expired   { border-left-color: var(--warn-line); }
+.verdict-unknown   { border-left-color: var(--neutral-line); }
+.verdict-not-found { border-left-color: var(--neutral-line); }
+
+.verdict-valid .verdict-icon     { background: var(--ok-bg);      color: var(--ok-strong); }
+.verdict-revoked .verdict-icon   { background: var(--danger-bg);  color: var(--danger-strong); }
+.verdict-expired .verdict-icon   { background: var(--warn-bg);    color: var(--warn-text); }
+.verdict-unknown .verdict-icon   { background: var(--neutral-bg); color: var(--neutral-text); }
+.verdict-not-found .verdict-icon { background: var(--neutral-bg); color: var(--neutral-text); }
+
+.verdict-valid .verdict-word    { color: var(--ok-text); }
+.verdict-revoked .verdict-word  { color: var(--danger-text); }
+.verdict-expired .verdict-word  { color: var(--warn-text); }
+
+@media (max-width: 560px) {
+  .verify-card,
+  .verdict {
+    padding: var(--s-4);
+  }
+
+  /* Comfortable tap targets rather than mouse-sized ones. */
+  .qr-scanner .btn {
+    width: 100%;
+    padding: 0.7rem 1rem;
+  }
+
+  .qr-reader video {
+    width: 100% !important;
+    height: auto !important;
+  }
+}

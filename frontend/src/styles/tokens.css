@@ -1,0 +1,80 @@
+/**
+ * Design tokens — the single place a colour, size or shadow is chosen.
+ *
+ * Every other stylesheet uses var(--…) only; no literal hex exists outside this
+ * file. That is what makes the three pages read as one product: they cannot
+ * drift, because they have nothing local to drift with.
+ *
+ * Direction: a registry office system — quiet paper surfaces, one deep
+ * institutional blue for actions, and semantic colour reserved for verdicts and
+ * transaction states so that when colour appears, it means something.
+ */
+
+:root {
+  /* ── Type ─────────────────────────────────────────────────────────────── */
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Serif for the wordmark and page titles only — the institutional voice.
+     System serifs, because dependencies (even a font URL) need defending. */
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.85rem;
+  --text-md: 0.95rem;
+  --text-lg: 1.1rem;
+  --text-xl: 1.4rem;
+  --text-2xl: 1.8rem;
+
+  /* ── Ink (text) ───────────────────────────────────────────────────────── */
+  --ink: #1c2433;          /* headings, primary text */
+  --ink-soft: #3d4a5e;     /* body */
+  --ink-muted: #5c6878;    /* hints, labels — 4.8:1 on white, AA for body text */
+  --ink-faint: #8b95a5;    /* decorative only, never load-bearing text */
+
+  /* ── Surfaces ─────────────────────────────────────────────────────────── */
+  --paper: #f5f6f8;        /* page background */
+  --card: #ffffff;         /* raised card */
+  --well: #eef0f4;         /* sunken areas: code strips, inert zones */
+  --line: #dde1e8;         /* default border */
+  --line-strong: #c3cad6;
+
+  /* ── Brand / action ───────────────────────────────────────────────────── */
+  --brand: #14335c;        /* header rule, wordmark, emphasis */
+  --action: #24549c;       /* primary buttons, links — 7.3:1 with white text */
+  --action-hover: #1c4382;
+  --action-active: #163464;
+  --action-soft: #e8eef8;  /* selected nav pill, info tints */
+  --focus-ring: #3872cf;
+
+  /* ── Semantic: verdicts, states, roles ────────────────────────────────── */
+  --ok-bg: #e9f5ee;   --ok-line: #4caf7d;   --ok-text: #145c38;   --ok-strong: #0e7a44;
+  --danger-bg: #fdefee; --danger-line: #d95f57; --danger-text: #8c2320; --danger-strong: #b3261e;
+  --warn-bg: #fbf3e0;  --warn-line: #d9a13b;  --warn-text: #6e4e0e;
+  --info-bg: #e9f0fa;  --info-line: #89a8d6;  --info-text: #1e4a8c;
+  --neutral-bg: #eef0f3; --neutral-line: #9aa4b2; --neutral-text: #414c5c;
+  /* Governance (custody, registrar change) — the one non-verdict accent. */
+  --gov-bg: #f2eefb;   --gov-line: #9d82d8;   --gov-text: #4a3390;
+
+  /* ── Geometry ─────────────────────────────────────────────────────────── */
+  --r-sm: 5px;
+  --r-md: 9px;
+  --r-lg: 14px;
+  --r-pill: 999px;
+
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+
+  /* ── Elevation ────────────────────────────────────────────────────────── */
+  --shadow-1: 0 1px 2px rgba(18, 28, 45, 0.06);
+  --shadow-2: 0 1px 3px rgba(18, 28, 45, 0.07), 0 6px 18px rgba(18, 28, 45, 0.06);
+  --shadow-3: 0 8px 40px rgba(18, 28, 45, 0.25);
+  --backdrop: rgba(22, 30, 44, 0.45);
+
+  /* Page rhythm */
+  --page-max: 60rem;
+}

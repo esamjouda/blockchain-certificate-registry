@@ -1,0 +1,7 @@
+# Netlify SPA fallback.
+#
+# The app is client-routed (/, /issue, /admin). A static host looks for a literal
+# /issue file, finds nothing, and 404s — so refreshing on Admin, or opening a
+# pasted link, breaks even though clicking the nav works. This hands every path
+# to index.html and lets React Router resolve it.
+/*  /index.html  200

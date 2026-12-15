@@ -1,0 +1,65 @@
+.infotip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.infotip-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.05rem;
+  height: 1.05rem;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  background: var(--card);
+  color: var(--ink-muted);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.infotip-btn:hover,
+.infotip-btn.open {
+  border-color: var(--action);
+  color: var(--action);
+  background: var(--action-soft);
+}
+
+.infotip-panel {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  left: -0.5rem;
+  z-index: 30;
+  display: block;
+  width: max-content;
+  max-width: min(36ch, 78vw);
+  padding: var(--s-3);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-2);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  text-transform: none;
+  letter-spacing: normal;
+  white-space: normal;
+}
+
+.infotip-panel strong {
+  color: var(--ink);
+}
+
+.infotip-panel p {
+  margin: 0;
+}
+
+.infotip-panel p + p {
+  margin-top: var(--s-2);
+}
